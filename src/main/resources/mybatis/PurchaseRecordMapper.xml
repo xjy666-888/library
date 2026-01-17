@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vegetable.mapper.PurchaseRecordMapper">
+    <!-- 保存购买记录 -->
+    <insert id="save" parameterType="PurchaseRecord" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO purchase_record (user_id, vegetable_id, vegetable_name, price, quantity, total_amount)
+        VALUES (#{userId}, #{vegetableId}, #{vegetableName}, #{price}, #{quantity}, #{totalAmount})
+    </insert>
+
+    <!-- 根据用户ID查询购买记录 -->
+    <select id="findByUserId" parameterType="Integer" resultType="com.vegetable.pojo.PurchaseRecord">
+        SELECT
+        id,
+        user_id AS userId,
+        vegetable_id AS vegetableId,
+        vegetable_name AS vegetableName, <!-- 别名对应实体类 vegetableName -->
+        price,
+        quantity,
+        total_amount AS totalAmount, <!-- 别名对应实体类 totalAmount -->
+        create_time AS createTime <!-- 别名对应实体类 createTime -->
+        FROM purchase_record
+        WHERE user_id = #{userId}
+        ORDER BY create_time DESC
+    </select>
+</mapper>

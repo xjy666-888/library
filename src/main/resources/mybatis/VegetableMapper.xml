@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vegetable.mapper.VegetableMapper">
+    <select id="findAll" resultType="Vegetable">
+        SELECT 
+            id, 
+            name, 
+            price, 
+            stock, 
+            description, 
+            create_time AS createTime 
+        FROM vegetable 
+        ORDER BY create_time DESC
+    </select>
+
+    <select id="findById" parameterType="Integer" resultType="Vegetable">
+        SELECT 
+            id, 
+            name, 
+            price, 
+            stock, 
+            description, 
+            create_time AS createTime 
+        FROM vegetable 
+        WHERE id = #{id}
+    </select>
+
+    <insert id="add" parameterType="Vegetable" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO vegetable (name, price, stock, description, create_time)
+        VALUES (#{name}, #{price}, #{stock}, #{description}, NOW())
+    </insert>
+
+    <update id="update" parameterType="Vegetable">
+        UPDATE vegetable
+        SET name = #{name}, price = #{price}, stock = #{stock}, description = #{description}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="delete" parameterType="Integer">
+        DELETE FROM vegetable WHERE id = #{id}
+    </delete>
+
+    <update id="reduceStock">
+        UPDATE vegetable
+        SET stock = stock - #{quantity}
+        WHERE id = #{id} AND stock >= #{quantity}
+    </update>
+</mapper>

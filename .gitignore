@@ -1,0 +1,33 @@
+# Git Ignore
+
+# IDE
+.idea/
+.vscode/
+
+# Build artifacts
+target/
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Maven
+*.iml
+*.ipr
+*.iws
+
+# Local configuration files
+*.local
+
+# Database files
+*.db
+*.sqlite
+
+# Environment variables
+.env
+.env.local
+.env.*.local
